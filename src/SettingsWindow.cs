@@ -34,6 +34,7 @@ namespace SmartLauncher
         private readonly TextBlock _countText;
         private readonly TextBlock _statusText;
         private readonly CheckBox _idleBox;
+        private readonly CheckBox _clipHostBox;
         private TextBox _hiddenBox;
         private TextBox _filterBox;
         private RowEditor _focusedEditor;
@@ -132,9 +133,18 @@ namespace SmartLauncher
             _idleBox.Checked += delegate { _dirty = true; };
             _idleBox.Unchecked += delegate { _dirty = true; };
 
+            _clipHostBox = new CheckBox();
+            _clipHostBox.Content = "联动 ClipHost 窗口页";
+            _clipHostBox.Style = Ui.CheckBoxStyle();
+            _clipHostBox.VerticalAlignment = VerticalAlignment.Center;
+            _clipHostBox.Margin = new Thickness(14, 0, 0, 0);
+            _clipHostBox.ToolTip = "启用后常驻后台监听 ClipHostRust 超级菜单（127.0.0.1:28965）；仅在「窗口」页打开时接管单键启动并自动关闭菜单";
+            _clipHostBox.Checked += delegate { _dirty = true; };
+            _clipHostBox.Unchecked += delegate { _dirty = true; };
+
             _hiddenBox = new TextBox();
             _hiddenBox.Style = Ui.TextBoxStyle();
-            _hiddenBox.Width = 150;
+            _hiddenBox.Width = 130;
             _hiddenBox.MinHeight = 26;
             _hiddenBox.FontSize = 11.5;
             _hiddenBox.VerticalAlignment = VerticalAlignment.Center;
@@ -146,9 +156,11 @@ namespace SmartLauncher
             grid.Children.Add(footer);
 
             _idleBox.IsChecked = _working.IdleExitMinutes > 0;
+            _clipHostBox.IsChecked = _working.ClipHostBridgeEnabled;
 
             LoadRows();
             _idleBox.IsChecked = _working.IdleExitMinutes > 0;
+            _clipHostBox.IsChecked = _working.ClipHostBridgeEnabled;
             _hiddenBox.Text = string.Join(", ", _working.HiddenProcesses);
             _dirty = false;
 
@@ -736,6 +748,9 @@ namespace SmartLauncher
             _working = imported;
             IconService.Clear();
             LoadRows();
+            _idleBox.IsChecked = _working.IdleExitMinutes > 0;
+            _clipHostBox.IsChecked = _working.ClipHostBridgeEnabled;
+            _hiddenBox.Text = string.Join(", ", _working.HiddenProcesses);
             _dirty = true;
             SetStatus("已导入 " + CountItems() + " 项，来源：" + dlg.FileName, false);
         }
@@ -776,6 +791,9 @@ namespace SmartLauncher
             _working = cfg;
             IconService.Clear();
             LoadRows();
+            _idleBox.IsChecked = _working.IdleExitMinutes > 0;
+            _clipHostBox.IsChecked = _working.ClipHostBridgeEnabled;
+            _hiddenBox.Text = string.Join(", ", _working.HiddenProcesses);
             _dirty = false;
             SetStatus("已还原", false);
         }
@@ -1051,6 +1069,8 @@ namespace SmartLauncher
             result.IdleExitMinutes = _idleBox.IsChecked == true ? 5 : 0;
             result.StartWithWindows = _working.StartWithWindows;
             result.HiddenProcesses = ParseHiddenProcesses(_hiddenBox.Text);
+            result.ClipHostBridgeEnabled = _clipHostBox.IsChecked == true;
+            result.ClipHostPort = _working.ClipHostPort > 0 ? _working.ClipHostPort : 28965;
 
             Dictionary<string, Category> map = new Dictionary<string, Category>(StringComparer.OrdinalIgnoreCase);
             foreach (RowEditor ed in _editors)

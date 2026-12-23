@@ -1,4 +1,4 @@
-[CmdletBinding()]
+﻿[CmdletBinding()]
 param(
     [ValidateSet('GitHub', 'S3')]
     [string]$Target = 'GitHub',
@@ -18,6 +18,7 @@ param(
 )
 
 $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
 
 $repoRoot = Split-Path $PSScriptRoot -Parent
 $exe = Join-Path $repoRoot 'out\SmartLauncherNext.exe'

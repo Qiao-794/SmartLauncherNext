@@ -11,6 +11,7 @@ param(
 
 # Exit codes: 0 ok / 2 network / 3 locked / 4 download+verify / 5 install verify / 6 no backup
 $ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $targetExe     = Join-Path $InstallDir 'SmartLauncherNext.exe'

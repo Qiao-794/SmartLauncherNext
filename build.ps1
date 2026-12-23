@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $csc = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 $fx = Join-Path $env:WINDIR 'Microsoft.NET\Framework64\v4.0.30319'
@@ -37,7 +37,9 @@ $data = Join-Path $outDir 'launcher.json'
 $icons = Join-Path $outDir 'Cache\Icons'
 if (!(Test-Path $data)) {
     $legacy = 'D:\Program Files\SmartLauncher_Lite'
-    if (Test-Path (Join-Path $legacy 'launcher.json')) {
+    $legacyCfg = $false
+    try { $legacyCfg = Test-Path (Join-Path $legacy 'launcher.json') } catch { $legacyCfg = $false }
+    if ($legacyCfg) {
         Copy-Item (Join-Path $legacy 'launcher.json') $data
         if (Test-Path (Join-Path $legacy 'Cache\Icons')) {
             New-Item -ItemType Directory -Force -Path $icons | Out-Null

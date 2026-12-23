@@ -47,6 +47,10 @@ namespace SmartLauncher
         public bool StartWithWindows { get; set; }
         /// <summary>不进窗口列表的进程名（大小写不敏感，可带或不带 .exe）</summary>
         public List<string> HiddenProcesses { get; set; }
+        /// <summary>联动 ClipHostRust 超级菜单：仅在「窗口」页打开时接管单键启动</summary>
+        public bool ClipHostBridgeEnabled { get; set; }
+        /// <summary>ClipHostRust 本地 HTTP API 端口（默认 28965）</summary>
+        public int ClipHostPort { get; set; }
 
         public AppConfig()
         {
@@ -56,6 +60,8 @@ namespace SmartLauncher
             IdleExitMinutes = 5;
             StartWithWindows = false;
             HiddenProcesses = new List<string>();
+            ClipHostBridgeEnabled = false;
+            ClipHostPort = 28965;
         }
     }
 
@@ -252,6 +258,7 @@ namespace SmartLauncher
             if (c.SchemaVersion <= 0) c.SchemaVersion = 2;
             if (c.Categories == null) c.Categories = new List<Category>();
             if (c.IdleExitMinutes < 0) c.IdleExitMinutes = 5;
+            if (c.ClipHostPort <= 0 || c.ClipHostPort > 65535) c.ClipHostPort = 28965;
             if (c.HiddenProcesses == null) c.HiddenProcesses = new List<string>();
             else
             {

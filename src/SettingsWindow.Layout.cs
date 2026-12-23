@@ -224,6 +224,7 @@ namespace SmartLauncher
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
             g.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
@@ -232,11 +233,13 @@ namespace SmartLauncher
             g.Children.Add(_countText);
             Grid.SetColumn(_idleBox, 1);
             g.Children.Add(_idleBox);
+            Grid.SetColumn(_clipHostBox, 2);
+            g.Children.Add(_clipHostBox);
 
             StackPanel hiddenPanel = new StackPanel();
             hiddenPanel.Orientation = Orientation.Horizontal;
             hiddenPanel.VerticalAlignment = VerticalAlignment.Center;
-            hiddenPanel.Margin = new Thickness(16, 0, 0, 0);
+            hiddenPanel.Margin = new Thickness(14, 0, 0, 0);
             TextBlock hiddenLabel = new TextBlock();
             hiddenLabel.Text = "隐藏进程";
             hiddenLabel.FontSize = 11.5;
@@ -245,22 +248,22 @@ namespace SmartLauncher
             hiddenLabel.Margin = new Thickness(0, 0, 6, 0);
             hiddenPanel.Children.Add(hiddenLabel);
             hiddenPanel.Children.Add(_hiddenBox);
-            Grid.SetColumn(hiddenPanel, 2);
+            Grid.SetColumn(hiddenPanel, 3);
             g.Children.Add(hiddenPanel);
 
-            Grid.SetColumn(_statusText, 3);
+            Grid.SetColumn(_statusText, 4);
             g.Children.Add(_statusText);
 
             Button cancel = TextButton("取消", false);
             cancel.Margin = new Thickness(0, 0, 8, 0);
             cancel.Click += delegate { Close(); };
-            Grid.SetColumn(cancel, 4);
+            Grid.SetColumn(cancel, 5);
             g.Children.Add(cancel);
 
             Button save = TextButton("保存", true);
             save.Margin = new Thickness(0);
             save.Click += delegate { Save(); };
-            Grid.SetColumn(save, 5);
+            Grid.SetColumn(save, 6);
             g.Children.Add(save);
 
             border.Child = g;

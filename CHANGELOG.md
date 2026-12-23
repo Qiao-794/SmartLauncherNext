@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.0 - 2026-12-23
+
+- 新增 ClipHostRust 超级菜单外挂联动（`ClipHostBridge`）：订阅本地 SSE（`127.0.0.1:28965/api/events`），仅在超级菜单「窗口」页（`action=window` 且非 `docked`）打开时临时安装键盘钩子接管已配置单键，触发后自动关闭超级菜单并启动对应 Quicker 动作 / 本地程序 / 网址，支持 ClipHost 重启后自动重连
+- 新增命令行参数 `--cliphost-window`（一键呼出/关闭 ClipHost 超级菜单窗口页并保活后台，ClipHost 未运行时自动回退到原面板）、`--cliphost-plugin`（强制启用联动常驻）、`--quit`（优雅退出后台实例）
+- 设置页底栏新增「联动 ClipHost 窗口页」开关，保存后立即热生效
+- `PanelWindow` 改为按需懒加载：`--cliphost-window` / `--background` 模式下不创建面板窗口对象与 HWND，显著加快冷启动速度
+- 新增 `tests\cliphost-bridge-smoke.ps1` 端到端实机联动测试
+
 ## 1.4.2 - 2026-10-26
 
 - smoke 新增右键菜单用例：自动右键、断言菜单窗口出现并关闭，不触发任何菜单项

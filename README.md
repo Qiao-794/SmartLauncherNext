@@ -43,7 +43,8 @@ Quicker 动作保持原样即可（主路径现在已经存在）：
 - 导入旧配置：从 `D:\Program Files\SmartLauncher_Lite` 导入并复制图标
 - 导出配置 / 导入配置：单独备份或恢复 launcher.json（图标目录需一起复制）
 - 隐藏进程：把不想要的窗口挡在列表外（进程名，逗号分隔；例如 `Wallpaper, IME`）
-- 保存：写入 `launcher.json` 并备份，面板立即刷新
+- 联动 ClipHost 窗口页：开启后后台常驻监听 `ClipHostRust` 超级菜单（`127.0.0.1:28965`），仅在「窗口」页打开时接管已配置的单键启动并自动关闭菜单
+- 保存：写入 `launcher.json` 并备份，面板与联动状态立即刷新
 
 ## 后台与轻量
 
@@ -57,10 +58,13 @@ Quicker 动作保持原样即可（主路径现在已经存在）：
 
 - `--show`：显示面板（Quicker 用这个）
 - Quicker 中键动作保持原来的 `--show` 即可。只有出现“面板可见但单键无响应/外点不关”时，才在动作里加“窗口操作 → 激活窗口”作为兜底
+- `--cliphost-window`：联动 `ClipHostRust` 超级菜单，一键呼出/关闭其「窗口」页并保活后台（ClipHost 未运行时自动回退到原面板）
+- `--cliphost-plugin`：仅后台常驻并强制开启 ClipHost 超级菜单窗口页单键联动，不弹出窗口
 - `--hide`：隐藏现有面板（不退出进程）
 - `--toggle`：显示 / 隐藏
 - `--settings`：打开设置
-- `--background`：只启动后台，不显示面板
+- `--background`：只启动后台，不显示面板（按需懒加载面板窗口）
+- `--quit`：优雅退出正在运行的后台实例
 - `--light` / `--dark`：仅调试用；正常跟随系统
 - `--instance=<name>`：测试用实例隔离，不影响正式配置
 
@@ -76,6 +80,12 @@ powershell -ExecutionPolicy Bypass -File tests\smoke.ps1
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File tests\update-smoke.ps1
+```
+
+ClipHostRust 超级菜单联动端到端测试（需本机正在运行 ClipHostRust）：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tests\cliphost-bridge-smoke.ps1
 ```
 
 - `tests\stability-test.ps1`：20 轮采样，需要先准备测试目录；脚本会把结果写入 CSV。
